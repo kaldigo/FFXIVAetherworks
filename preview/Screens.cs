@@ -55,7 +55,8 @@ public abstract class Screen : IPreviewScreen
                 allOff?"This convenience is switched off.":problems?"2 conflicting slots need a choice. Other shared slots continue syncing.":"Syncing 3 shared hotbars in both directions.",allOff?UiTone.Neutral:problems?UiTone.Attention:UiTone.Good),
             new("party-damage","Party list damage","Party list","Display party damage rank and share",!allOff,false,null,"IINACT party damage"),
             new("ember-overlay","Ember overlay","Party list","Show or hide the damage meter from the party-list heading",!allOff,false,null,"Meter closed"),
-            new(AetherworksShell.SaddlebagId,"Saddlebag Withdraw All but One","Items and storage","Leave one in the selected stack for duplicate entrusting",false,false,null,"This convenience is switched off.")
+            new(AetherworksShell.SaddlebagId,"Saddlebag Withdraw All but One","Items and storage","Leave one in the selected stack for duplicate entrusting",false,false,null,"This convenience is switched off."),
+            new("auto-accept-trades","Auto-accept trades","Items and storage","Accept trades with any player after they click Trade, including the final confirmation. Applies to the items and gil currently offered on both sides.",false,false,null,"This convenience is switched off.")
         ];
         return new(features,false,false,allOff?[]:["Hotbar 1","Hotbar 2","Cross hotbar 1"],
             problems?["Hotbar 1, slot 4","Cross hotbar 1, slot 12"]:[],problems?"Your changes may not survive a reload. Retry saving to keep them.":null, Ember: new EmberOptions());

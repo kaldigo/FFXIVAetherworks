@@ -15,6 +15,14 @@ These checks require a live game session; automated logic tests do not validate 
 9. With a confirmation open, wait 30 seconds, change territory, change home point, log out/change character, disable the feature, or change its confirmation setting. The old authorization must no longer work. If Return finishes its cooldown while the confirmation is open, confirming must use free Return.
 10. Disable/unload/reload repeatedly, including with a confirmation open. Verify hooks stop, no pending trip survives, normal Return works, and unrelated actions are unaffected. Test alongside other enabled action plugins.
 
+## Auto-accept trades (native acceptance pending)
+
+1. Verify the toggle starts off, saves its choice across reloads, and leaves trades manual while off.
+2. Enable it and open a trade. Select inexpensive test items on either side (and a small gil amount). Verify no click occurs until the partner clicks Trade, then exactly one local Trade click and final Yes occur. Repeat several trades with the same partner without toggling the feature.
+3. Inspect SelectYesno.ParentId: it must match the active Trade addon ID. If it does not, automatic Yes must remain blocked; record the actual ownership and prompt before changing the guard. Confirm other yes/no dialogs are never accepted, including during a trade.
+4. Test partner unlocks/offer changes, cancelling the final prompt, closing the trade, different partners, logout, disable/re-enable and plugin unload. Pending acceptance must not carry over. A rejected callback must not be spammed. Verify normal manual completion remains available.
+5. Check localized clients, empty/cancelled trades, full inventory and other trade/dialog plugins. Starting trades, filling slots, quantities and gil entry must remain manual. Unexpected errors should pause the feature and appear in chat and Status & recovery.
+
 ## Saddlebag Withdraw All but One
 
 1. Enable the feature under Items and storage. Right-click stacks of 1, 2 and 99: no extra action for 1; Withdraw all but one should move 1 and 98 respectively for the others, leaving one in the original slot. Check both regular saddlebag pages and premium tabs if available.

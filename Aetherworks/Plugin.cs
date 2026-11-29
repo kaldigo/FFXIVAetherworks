@@ -36,7 +36,7 @@ public sealed class Plugin : IDalamudPlugin
             config.Version = 2;
         }
         config.EnabledTweaks.IntersectWith([ReturnViaTeleport.FeatureId, SharedHotbarSync.FeatureId,
-            SaddlebagWithdrawLeaveOne.FeatureId, PartyDamage.FeatureId, EmberOverlay.FeatureId]);
+            SaddlebagWithdrawLeaveOne.FeatureId, PartyDamage.FeatureId, EmberOverlay.FeatureId, AutoAcceptTrades.FeatureId]);
         var fallback = new ReturnViaTeleport(client, player, objects, condition, interop, chat, log,
             () => config.SkipPaidTeleportConfirmation);
         var hotbarSync = new SharedHotbarSync(framework,
@@ -47,10 +47,11 @@ public sealed class Plugin : IDalamudPlugin
         ember = new Ember.EmberHost(pluginInterface, config.Ember, condition, client, () => pluginInterface.SavePluginConfig(config));
         var partyDamage = new PartyDamage(pluginInterface, lifecycle, framework, gui, objects, client, config, log);
         var emberOverlay = new EmberOverlay(lifecycle, events, gui, config, ember.Toggle, ember.SetEnabled);
-        tweaks = new TweakManager([fallback, hotbarSync, withdrawal, partyDamage, emberOverlay], config.EnabledTweaks,
+        var autoTrades = new AutoAcceptTrades(framework, gui, player, lifecycle, log, chat);
+        tweaks = new TweakManager([fallback, hotbarSync, withdrawal, partyDamage, emberOverlay, autoTrades], config.EnabledTweaks,
             () => pluginInterface.SavePluginConfig(config), (ex, message) => log.Error(ex, message));
         if (migrateFeatures) tweaks.Save();
-        settings = new SettingsWindow(tweaks, config, fallback, hotbarSync, partyDamage, ember.ApplyZoom, textures);
+        settings = new SettingsWindow(tweaks, config, fallback, hotbarSync, partyDamage, ember.ApplyZoom, textures, autoTrades);
         var confirmation = new ReturnConfirmationWindow(fallback);
         fallback.ConfirmationRequested += confirmation.Open;
         pluginInterface.UiBuilder.Draw += ember.Draw;

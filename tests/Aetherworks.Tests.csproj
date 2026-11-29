@@ -6,6 +6,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="../Aetherworks/Trades/*.cs" Link="Trades/%(Filename)%(Extension)" />
     <Compile Include="../Aetherworks/Ember/EmberVisibility.cs" />
     <Compile Include="../Aetherworks/Features/PartyLevelText.cs" />
     <Compile Include="../Aetherworks/Features/PartyDamageRanks.cs" />

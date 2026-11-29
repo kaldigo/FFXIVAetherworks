@@ -1,3 +1,5 @@
+Add Auto-accept trades, disabled by default. Wait for the other player to click Trade, then accept once and confirm only the dialog owned by that trade. Item selection remains manual. Uses Charon trade callback and state references; native in-game acceptance remains pending.
+
 Remove the filter from the Status & recovery page.
 
 Restore Shields over HP as a default-on Party list damage option. Always update party damage before draw. Remove the Overview status section and duplicate feature list from recovery.

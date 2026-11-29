@@ -4,6 +4,14 @@
 
 A Dalamud API 15 plugin for Final Fantasy XIV. Independent conveniences include party-list damage with overflow shields over HP, the Ember overlay, **Return via Teleport**, **Shared Hotbar Sync**, and **Saddlebag Withdraw All but One**.
 
+## Auto-accept trades
+
+Open `/aetherworks` → Features and enable **Auto-accept trades**. It starts disabled and the choice is saved. With a trade window open, it waits for the other player to click **Trade**, clicks your **Trade** button, then accepts the final confirmation belonging to that trade window. It applies to trades with any player, including whatever items and gil you have offered. Item selection and starting trades remain manual.
+
+Each step is submitted once. Closing the trade, changing character/partner, disabling the feature, or the partner returning to item selection clears pending acceptance. Unrecognized confirmations stay manual; errors pause acceptance until the feature is disabled and enabled again. Native in-game acceptance remains pending, especially verification of the confirmation's parent addon ID.
+
+Callback and phase reference: [Charon TradeInterop](https://github.com/ofnature/Charon/blob/main/Charon/Services/Game/TradeInterop.cs). Aetherworks additionally requires the confirmation to belong to the active trade window.
+
 ## Saddlebag Withdraw All but One
 
 Open `/aetherworks`, select **Saddlebag Withdraw All but One** in **Features**, and turn on **Enable feature**. Right-click a saddlebag stack of two or more and choose **Withdraw all but one**. A stack of 99 withdraws 98; a stack of two withdraws one. The reserved copy lets Pandora's Entrust Duplicates button match the item when putting it back. The feature starts disabled.

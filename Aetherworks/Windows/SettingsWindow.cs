@@ -17,13 +17,15 @@ public sealed class SettingsWindow : Window
     private readonly ReturnViaTeleport fallback;
     private readonly SharedHotbarSync hotbarSync;
     private readonly PartyDamage partyDamage;
+    private readonly AutoAcceptTrades autoTrades;
     private readonly AetherworksShell shell = new();
     private readonly AetherworksUiActions actions;
 
-    public SettingsWindow(TweakManager manager, Configuration config, ReturnViaTeleport fallback, SharedHotbarSync hotbarSync, PartyDamage partyDamage, Action<float> applyZoom, ITextureProvider textures)
+    public SettingsWindow(TweakManager manager, Configuration config, ReturnViaTeleport fallback, SharedHotbarSync hotbarSync, PartyDamage partyDamage, Action<float> applyZoom, ITextureProvider textures, AutoAcceptTrades autoTrades)
         : base("Aetherworks###AetherworksSettings", AetherglassUI.WindowShell.HostFlags)
     {
         this.partyDamage = partyDamage;
+        this.autoTrades = autoTrades;
         this.manager = manager;
         this.textures = textures;
         this.config = config;
@@ -61,6 +63,7 @@ public sealed class SettingsWindow : Window
                     : "Paid fallback enabled. Review the fare before travelling.",
                 SharedHotbarSync.FeatureId => hotbarSync.Status,
                 PartyDamage.FeatureId => partyDamage.Status,
+                AutoAcceptTrades.FeatureId => autoTrades.Status,
                 EmberOverlay.FeatureId => config.Ember.Open ? "Meter open. Visibility rules apply." : "Meter closed. Click the party-list heading to show it.",
                 _ => "Available from the saddlebag item menu for stacks of two or more."
             };
@@ -69,8 +72,11 @@ public sealed class SettingsWindow : Window
             if (entry.Tweak.Id == SharedHotbarSync.FeatureId && hotbarSync.Conflicts.Count != 0) tone = UiTone.Attention;
             if (entry.Tweak.Id == SharedHotbarSync.FeatureId && hotbarSync.Faulted) tone = UiTone.Error;
             if (entry.Error != null || entry.NeedsCleanup) { status = entry.Error ?? "Cleanup is incomplete."; tone = UiTone.Error; }
+            var error = entry.Error;
+            if (entry.IsEnabled && entry.Tweak.Id == AutoAcceptTrades.FeatureId && autoTrades.Faulted)
+            { error = autoTrades.Status; status = error; tone = UiTone.Error; }
             return new FeatureView(entry.Tweak.Id,entry.Tweak.Name,entry.Tweak.Category,entry.Tweak.Description,
-                entry.IsEnabled,entry.NeedsCleanup,entry.Error,status,tone);
+                entry.IsEnabled,entry.NeedsCleanup,error,status,tone);
         }).ToArray();
         return new(features,config.SkipPaidTeleportConfirmation,hotbarSync.Faulted,
             hotbarSync.SharedBars.Select(SharedHotbarSnapshot.BarName).ToArray(),

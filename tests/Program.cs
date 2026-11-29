@@ -3,6 +3,7 @@ using Aetherworks.Tweaks;
 using Aetherworks.Transfers;
 
 var checks = 0;
+checks += TradeAcceptanceTests.Run();
 checks += ReturnFlowTests.Run();
 checks += SharedHotbarTests.Run();
 void Check(bool value, string name)
@@ -147,7 +148,7 @@ try
     throw new Exception("Duplicate IDs accepted");
 }
 catch (ArgumentException) { checks++; }
-Console.WriteLine($"Passed {checks} lifecycle, Return fallback, shared hotbar and withdrawal checks.");
+Console.WriteLine($"Passed {checks} lifecycle, Return fallback, shared hotbar, withdrawal and trade checks.");
 sealed class FakeTweak(string id) : ITweak
 {
     public string Id => id;
